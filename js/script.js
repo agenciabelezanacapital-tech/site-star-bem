@@ -52,22 +52,8 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  /* ---------- Rastreamento de conversão do Google Ads (WhatsApp) ----------
-     Regra crítica: o clique nunca pode esperar o Google responder para abrir
-     o WhatsApp. Usamos um listener delegado + transport_type "beacon", que
-     dispara o evento em paralelo e deixa a navegação nativa do <a href>
-     seguir seu curso imediatamente. Nunca usar preventDefault/return false/
-     setTimeout aqui — isso atrasaria ou bloquearia a abertura do WhatsApp. */
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest('a[href^="https://wa.me/"]');
-    if (!link) return;
-
-    if (typeof window.gtag === "function") {
-      window.gtag("event", "conversion", {
-        send_to: "AW-XXXXXXXXX/XXXXXXXXXXXXXX", // TODO: substituir pelo ID real do Google Ads
-        transport_type: "beacon"
-      });
-    }
-    // Nenhum preventDefault/return false: a navegação do <a href> continua normalmente.
-  });
+  /* O rastreamento de conversão do WhatsApp (Google Ads) é feito pelo atributo
+     onclick="return gtag_report_conversion(this.href)" em cada link, definido
+     no <head> do index.html — não duplicar aqui (evitaria contar a conversão
+     duas vezes). */
 })();

@@ -40,17 +40,41 @@
   <!-- CSS minificado em produção; para desenvolvimento, troque para /css/styles.css (versão legível) -->
   <link rel="stylesheet" href="/css/styles.min.css">
 
-  <!-- Google Ads (gtag.js) — DESCOMENTAR e substituir AW-XXXXXXXXX pelo ID real do cliente -->
-  <!--
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXX"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-951783392"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'AW-XXXXXXXXX');
-    gtag('config', 'G-XXXXXXXXXX'); // Google Analytics 4 — substituir pelo Measurement ID real
+
+    gtag('config', 'AW-951783392');
   </script>
-  -->
+
+  <!-- GA4 (opcional, ainda não configurado): se o cliente enviar o Measurement ID,
+       adicione aqui: gtag('config', 'G-XXXXXXXXXX'); -->
+
+  <!-- Evento de conversão "CLIQUE WPP" (AW-951783392/HvtSCK3J1ekcEOCf7MUD).
+       Adaptado do snippet padrão do Google Ads: o snippet original usa
+       event_callback + window.location + "return false", o que atrasa a
+       navegação até o Google responder e pode ser bloqueado pelo navegador
+       (o usuário nunca chega a abrir o WhatsApp — bug já visto em outro
+       projeto, documentado no README). Aqui o evento é disparado com
+       transport_type: "beacon" (não bloqueante) e a função sempre retorna
+       true, deixando a navegação nativa do <a href target="_blank"> seguir
+       seu curso imediatamente. -->
+  <script>
+    function gtag_report_conversion(url) {
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-951783392/HvtSCK3J1ekcEOCf7MUD',
+          'value': 1.0,
+          'currency': 'BRL',
+          'transport_type': 'beacon'
+        });
+      }
+      return true; // nunca usar "return false" nem preventDefault aqui
+    }
+  </script>
 
   <!-- ================= JSON-LD: LocalBusiness ================= -->
   <!-- CONFIRMAR HORÁRIO OFICIAL COM O CLIENTE (openingHoursSpecification abaixo) -->
@@ -234,7 +258,7 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
           (61) 99972-2324
         </a>
-        <a class="btn btn--whatsapp" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+        <a class="btn btn--whatsapp" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">
           Agendar horário
         </a>
         <button type="button" class="nav-toggle" data-nav-toggle aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="site-nav">
@@ -253,7 +277,7 @@
           <h1 id="hero-heading">Estética e Podologia no Cruzeiro Velho, Brasília</h1>
           <p class="hero__subtitle">Cuidado integrativo para pele, corpo, cabelo e pés, em um ambiente exclusivo e higienizado — com equipe especializada e produtos premium.</p>
           <div class="hero__ctas">
-            <a class="btn btn--whatsapp btn--lg" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+            <a class="btn btn--whatsapp btn--lg" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">
               Agendar horário
             </a>
             <a class="btn btn--outline btn--lg" href="tel:+5561999722324">
@@ -305,7 +329,7 @@
             <p>Massagem terapêutica nos pés, com esfoliação e hidratação, para relaxamento profundo e alívio do estresse.</p>
           </div>
 
-          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Agendar horário</a>
+          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">Agendar horário</a>
         </div>
 
         <!-- VÍDEO: atendimento de podologia realizado na Star Bem (comprimido de 4K original para 720x1280, H.264) -->
@@ -324,7 +348,7 @@
           <span class="section-heading__eyebrow">Estética Facial</span>
           <h2 id="servico-facial-heading">Estética Facial</h2>
           <p>Limpeza de pele profunda, hidratação, peeling, radiofrequência e microagulhamento.</p>
-          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Agendar horário</a>
+          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">Agendar horário</a>
         </div>
 
         <!-- VÍDEO: limpeza de pele realizada na Star Bem (comprimido de 4K original para 720x1280, H.264) -->
@@ -343,7 +367,7 @@
           <span class="section-heading__eyebrow">Estética Corporal</span>
           <h2 id="servico-corporal-heading">Estética Corporal</h2>
           <p>Drenagem linfática, modelagem corporal, tratamentos para celulite e massagem relaxante.</p>
-          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Agendar horário</a>
+          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">Agendar horário</a>
         </div>
       </div>
     </section>
@@ -365,7 +389,7 @@
             <p>Cortes, mechas, balayage e coloração com acabamento profissional.</p>
           </div>
 
-          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Agendar horário</a>
+          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">Agendar horário</a>
         </div>
 
         <!-- FOTO: corte e coloração de cabelo — AVIF com fallback JPG -->
@@ -385,7 +409,7 @@
           <span class="section-heading__eyebrow">Manicure e Pedicure</span>
           <h2 id="servico-manicure-heading">Manicure e Pedicure</h2>
           <p>Cuidado completo para mãos e pés, com esmaltação impecável.</p>
-          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Agendar horário</a>
+          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">Agendar horário</a>
         </div>
 
         <!-- VÍDEO: manicure realizada na Star Bem (comprimido de 4K original para 720x1280, H.264) -->
@@ -404,7 +428,7 @@
           <span class="section-heading__eyebrow">Maquiagem</span>
           <h2 id="servico-maquiagem-heading">Maquiagem</h2>
           <p>Maquiagem social, de festa e artística para toda ocasião.</p>
-          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Agendar horário</a>
+          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">Agendar horário</a>
         </div>
 
         <!-- FOTO: maquiagem profissional — AVIF com fallback JPG -->
@@ -424,7 +448,7 @@
           <span class="section-heading__eyebrow">Depilação</span>
           <h2 id="servico-depilacao-heading">Depilação com Cera</h2>
           <p>Depilação com cera para peles lisas e macias, com conforto e higiene.</p>
-          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Agendar horário</a>
+          <a class="btn btn--whatsapp service-detail__cta" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">Agendar horário</a>
         </div>
 
         <!-- VÍDEO: depilação com cera realizada na Star Bem (comprimido de 4K original para 720x1280, H.264) -->
@@ -558,7 +582,7 @@
       <div class="container">
         <h2 id="cta-band-heading">Pronta para cuidar de você?</h2>
         <p>Fale agora com a Star Bem e agende seu horário em minutos pelo WhatsApp.</p>
-        <a class="btn btn--whatsapp btn--lg" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+        <a class="btn btn--whatsapp btn--lg" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">
           Agendar horário
         </a>
       </div>
@@ -668,7 +692,7 @@
           </address>
 
           <div class="location__ctas">
-            <a class="btn btn--whatsapp" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Agendar horário</a>
+            <a class="btn btn--whatsapp" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">Agendar horário</a>
             <!-- COMO CHEGAR: substituir "#" pelo link real do Google Maps -->
             <a class="btn btn--outline" href="#" target="_blank" rel="noopener">Como chegar</a>
           </div>
@@ -705,7 +729,7 @@
           <h2>Contato</h2>
           <ul>
             <li><a href="tel:+5561999722324">(61) 99972-2324</a></li>
-            <li><a href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);">WhatsApp</a></li>
           </ul>
         </div>
 
@@ -747,7 +771,7 @@
   </footer>
 
   <!-- ============================= BOTÃO FLUTUANTE DE WHATSAPP ============================= -->
-  <a class="whatsapp-float" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp com a Star Bem">
+  <a class="whatsapp-float" href="https://wa.me/5561999722324?text=Ol%C3%A1%2C%20vi%20seus%20servi%C3%A7os%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href);" aria-label="Conversar no WhatsApp com a Star Bem">
     <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.01 3C9.38 3 4 8.38 4 15.01c0 2.2.6 4.26 1.63 6.03L4 29l8.16-1.6a12.9 12.9 0 003.85.6h.01c6.63 0 12-5.38 12-12.01C28 8.38 22.63 3 16.01 3zm0 21.8c-1.28 0-2.53-.24-3.7-.72l-.27-.11-4.85.95.99-4.72-.18-.29a9.75 9.75 0 01-1.5-5.2c0-5.4 4.4-9.79 9.8-9.79 2.62 0 5.08 1.02 6.93 2.87a9.72 9.72 0 012.87 6.92c0 5.4-4.4 9.79-9.8 9.79zm5.36-7.33c-.29-.15-1.73-.86-2-.95-.27-.1-.46-.15-.66.14-.2.29-.76.95-.93 1.15-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.71-1.6-2-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.66-1.59-.9-2.18-.24-.57-.48-.5-.66-.5-.17 0-.36-.02-.56-.02-.19 0-.5.07-.77.36-.26.29-1 .98-1 2.39s1.03 2.77 1.17 2.96c.14.19 2.02 3.09 4.9 4.33.68.3 1.22.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.73-.7 1.97-1.39.24-.68.24-1.26.17-1.39-.07-.13-.26-.2-.55-.35z"/></svg>
   </a>
 
