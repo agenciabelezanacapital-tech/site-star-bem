@@ -1,0 +1,24 @@
+# Domínio placeholder — atualizar a URL do sitemap ao publicar no domínio definitivo
+User-agent: *
+Allow: /
+
+# Bots de IA generativa liberados explicitamente
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.starbem.com.br/sitemap.xml
